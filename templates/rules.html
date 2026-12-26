@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Luật Chơi — Shadow Hunters</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-138967428-1"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-138967428-1');
+  </script>
+
+  <style>
+  body, html {
+    height: 100%;
+    margin: 0;
+    font-family: "Segoe UI", "Times New Roman", Times, sans-serif;
+    background-color: #14121d;
+  }
+
+  .bg {
+    background-image: url("/static/gfx/room.svg");
+    width: 100%;
+    background-position: center;
+    background-repeat: repeat-y;
+    background-size: cover;
+  }
+
+  .nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    padding-top: 20px;
+    text-align: center;
+  }
+
+  .nav li {
+    display: inline;
+  }
+
+  .nav a {
+    display: inline-block;
+    padding: 5px;
+  }
+
+  .rules {
+    position: relative;
+    left: 22%;
+    width: 56%;
+    color: #FFFFFF;
+    padding-bottom: 40px;
+    line-height: 1.65;
+  }
+
+  .gameimage {
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+    margin: auto auto;
+  }
+
+  .portrait {
+    float: left;
+    margin: 0px 20px 10px 0px;
+    border-radius: 8px;
+  }
+
+  .char-block {
+    overflow: auto;
+    margin-bottom: 22px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 10px;
+  }
+  </style>
+</head>
+
+<body>
+  <div class="bg">
+
+    <ul class="nav">
+      <a href="/" class="pull-left" title="Trang chủ"><img src="/static/gfx/home.png" width="100" alt="Trang chủ"></a>
+      <a href="/" class="pull-left"><img src="/static/gfx/logo.png" alt="Shadow Hunters"></a>
+      <a href="/rules" class="pull-left" title="Luật chơi"><img src="/static/gfx/rules.png" width="100" alt="Luật chơi"></a>
+    </ul>
+
+    <div class="rules">
+      <h3 style="text-align: center">Số người chơi: 4 đến 8</h3>
+      <h3 style="text-align: center">Thời lượng: 30–45 phút</h3>
+      <h3 style="text-align: center">Luật chơi gốc: Yasutaka Ikeda &bull; Biên soạn web: Max Levatich</h3>
+      <h4 style="text-align: center"><i>Bản Việt hóa &amp; sửa lỗi — xem mã nguồn trên <a href="https://github.com/amritrau/shadow-hunters" style="color: #9ad1ff">GitHub</a></i></h4>
+
+      <h2>Tổng quan</h2>
+      <p>
+        <strong>Shadow Hunters (Thợ Săn Bóng Tối)</strong> là trò chơi suy luận ẩn vai (dựa trên <a href="https://en.wikipedia.org/wiki/Shadow_Hunters" target="_blank" style="color: #9ad1ff">board game cùng tên</a>), trong đó mỗi người bí mật hóa thân thành một nhân vật thuộc 3 phe đối lập:
+        <strong>Bóng Tối (Shadow)</strong> đến từ âm giới muốn tiêu diệt toàn bộ Thợ Săn;
+        <strong>Thợ Săn (Hunter)</strong> bảo vệ nhân giới muốn trừ khử phe Bóng Tối;
+        và <strong>Trung Lập (Neutral)</strong> bị cuốn vào cuộc chiến với mục tiêu chiến thắng riêng.
+      </p>
+      <p>
+        Màn đêm buông xuống thị trấn bỏ hoang bên bìa rừng kỳ bí. Danh tính đồng minh hay kẻ thù đều ẩn sau màn sương dày đặc — hãy suy luận, tìm ra bạn và thù trước khi ra đòn từ bóng tối!
+      </p>
+
+      <h2>Cách bắt đầu ván chơi</h2>
+      <p>
+        Nhập <strong>Tên hiển thị</strong> và <strong>Mã phòng</strong> ở trang chủ rồi bấm <strong>Vào phòng</strong>. Những người nhập cùng mã phòng sẽ vào chung phòng chờ và có thể trò chuyện với nhau. Khi đã sẵn sàng, bất kỳ ai cũng có thể chọn số người chơi và bấm <strong>Bắt đầu</strong>.
+      </p>
+      <p>
+        Nếu số người chọn lớn hơn số người thật đang ở trong phòng, các vị trí còn lại sẽ do bot máy (<code>CPU_1</code>, <code>CPU_2</code>, ...) điều khiển.
+      </p>
+      <p>
+        Nếu bị rớt mạng giữa ván, bạn sẽ được đưa về trang chủ và tạm thời do bot thay thế. Bạn có thể nhập lại đúng tên và mã phòng cũ để quay lại điều khiển nhân vật của mình. Khi tất cả người chơi đều rời đi, phòng sẽ đóng.
+      </p>
+      <p>
+        Người vào một phòng đang chơi dở sẽ vào ở chế độ <strong>Khán giả</strong> — có thể xem và chat nhưng không tác động đến ván đấu.
+      </p>
+
+      <h2>Bàn chơi &amp; Giao diện</h2>
+      <div class="gameimage">
+        <img src="https://s3.amazonaws.com/shadowhunters.gfxresources/ExampleBoard.png" width="100%" alt="Minh họa bàn chơi">
+      </div>
+      <ol>
+        <li><strong>Chân dung nhân vật:</strong> Góc trên trái là màu phe (đỏ: Bóng Tối, xanh: Thợ Săn, vàng: Trung Lập). Góc dưới phải là máu tối đa (HP). Vòng tròn mảnh quanh ảnh là màu quân cờ của bạn trên bàn chơi.</li>
+        <li><strong>Thông tin nhân vật:</strong> Tên, phe, điều kiện thắng và kỹ năng đặc biệt của bạn.</li>
+        <li><strong>Kho đồ (Arsenal):</strong> Chứa các lá trang bị bạn đang sở hữu. Bấm vào từng món để xem tên và hiệu ứng. Trang bị tự động có tác dụng khi đúng điều kiện, không cần kích hoạt tay.</li>
+        <li><strong>Thanh máu (HP Bar):</strong> Theo dõi số sát thương hiện tại của từng người (mỗi người bắt đầu ở <code>0</code>). Khi sát thương chạm hoặc vượt HP tối đa, nhân vật đó sẽ chết! Bấm vào thanh máu để xem danh sách ngưỡng tử vong của tất cả nhân vật trong ván.</li>
+        <li><strong>3 Vùng (6 Khu vực):</strong> Mỗi cặp thẻ khu vực tạo thành 1 vùng tấn công. Mỗi khu vực có các con số tương ứng tổng điểm xúc xắc để di chuyển tới. Bấm vào thẻ khu vực để xem hành động.</li>
+        <li><strong>Quân cờ người chơi:</strong> Màu khớp với chấm trên thanh máu. Bấm vào để xem tên, trang bị và danh tính (nếu họ đã lộ diện).</li>
+        <li><strong>Nút hành động:</strong> Xuất hiện khi đến lượt, khi nhận Bài Ẩn Sĩ hoặc kích hoạt kỹ năng.</li>
+        <li><strong>Nút Lộ diện:</strong> Có thể bấm bất kỳ lúc nào để lật mở danh tính với mọi người, sau đó mới dùng được kỹ năng đặc biệt.</li>
+        <li><strong>Nút Kỹ năng:</strong> Thay thế nút Lộ diện sau khi bạn đã mở bài. Một số nhân vật có điều kiện thời điểm riêng (ví dụ: đầu lượt) — bấm kích hoạt thì kỹ năng sẽ tự phát động ở thời điểm hợp lệ tiếp theo.</li>
+        <li><strong>Xúc xắc:</strong> Gồm 1 viên 4 mặt (<code>d4</code>) và 1 viên 6 mặt (<code>d6</code>), hiển thị kết quả đổ gần nhất.</li>
+        <li><strong>Thẻ bài rút được:</strong> Hiện ở góc dưới trái (Bài Ẩn Sĩ chỉ hiện cho người đưa và người nhận). Bấm vào lá bài để đóng lại.</li>
+        <li><strong>Bảng tóm tắt (cuộn giấy góc trên phải):</strong> Hiển thị toàn bộ trạng thái người chơi, trang bị và danh tính đã lộ.</li>
+        <li><strong>Khung chat &amp; nhật ký:</strong> Vừa để trò chuyện vừa ghi lại toàn bộ diễn biến ván đấu bằng màu sắc dễ phân biệt.</li>
+        <li><strong>Thanh điều hướng phía trên:</strong> Quay về trang chủ hoặc mở trang luật chơi ở tab mới.</li>
+      </ol>
+
+      <h2>Cấu trúc ván chơi &amp; Chia phe</h2>
+      <p>
+        Mỗi lượt gồm 3 bước: <strong>Di chuyển</strong> → <strong>Hành động khu vực</strong> (tùy chọn) → <strong>Tấn công</strong> (tùy chọn). Thứ tự lượt được xáo ngẫu nhiên khi bắt đầu ván. 6 khu vực được xáo thành 3 cặp ngẫu nhiên; 3 bộ bài cũng được xáo kỹ. Số lượng nhân vật mỗi phe theo số người chơi:
+      </p>
+      <ul>
+        <li><strong>4 người:</strong> 2 Thợ Săn, 2 Bóng Tối</li>
+        <li><strong>5 người:</strong> 2 Thợ Săn, 2 Bóng Tối, 1 Trung Lập</li>
+        <li><strong>6 người:</strong> 2 Thợ Săn, 2 Bóng Tối, 2 Trung Lập</li>
+        <li><strong>7 người:</strong> 2 Thợ Săn, 2 Bóng Tối, 3 Trung Lập</li>
+        <li><strong>8 người:</strong> 3 Thợ Săn, 3 Bóng Tối, 2 Trung Lập</li>
+      </ul>
+
+      <h2>Hành động trong lượt</h2>
+      <h3>1. Di chuyển</h3>
+      <p>
+        Đổ cả 2 xúc xắc (<code>d4</code> + <code>d6</code>) và di chuyển đến khu vực có con số bằng tổng điểm. Nếu trùng khu vực đang đứng, bạn bắt buộc phải đổ lại. Nếu ra <strong>7</strong>, bạn được tự chọn chuyển đến bất kỳ khu vực nào khác vị trí hiện tại.
+      </p>
+      <h3>2. Hành động khu vực</h3>
+      <ul>
+        <li><strong>Chòi Ẩn Sĩ (2–3):</strong> Rút 1 lá Bài Ẩn Sĩ và bí mật đưa cho người chơi khác.</li>
+        <li><strong>Cổng Âm Phủ (4–5):</strong> Rút 1 lá từ bộ bài bạn tự chọn (Trắng, Đen hoặc Ẩn Sĩ).</li>
+        <li><strong>Nhà Thờ (6):</strong> Rút 1 lá Bài Trắng và thực hiện hiệu ứng.</li>
+        <li><strong>Nghĩa Địa (8):</strong> Rút 1 lá Bài Đen và thực hiện hiệu ứng.</li>
+        <li><strong>Rừng Kỳ Bí (9):</strong> Gây 2 sát thương hoặc hồi 1 sát thương cho bất kỳ ai (kể cả bản thân).</li>
+        <li><strong>Bàn Thờ Cổ Xưa (10):</strong> Cướp 1 lá trang bị từ người chơi bất kỳ.</li>
+      </ul>
+      <h3>3. Tấn công</h3>
+      <p>
+        Bạn có thể tấn công 1 người chơi khác đứng <strong>cùng vùng</strong> (1 trong 2 khu vực ghép cặp với nhau). Đổ cả 2 xúc xắc: sát thương bằng <strong>chênh lệch</strong> giữa 2 viên (<code>|d6 - d4|</code>). Nếu lớn hơn 0, đòn đánh được tính là trúng (quan trọng cho các trang bị tăng sát thương và kỹ năng hút máu/cướp đồ).
+      </p>
+
+      <h2>Các bộ bài (mỗi bộ 16 lá)</h2>
+      <h3>Bài Ẩn Sĩ (Xanh lá)</h3>
+      <p>
+        Công cụ suy luận danh tính! Khi rút, chỉ mình bạn đọc được nội dung rồi bí mật chuyển cho 1 người khác. Người nhận đọc và làm theo điều kiện (ví dụ: <em>&ldquo;Ta đoán ngươi là Bóng Tối. Nếu đúng, nhận 2 sát thương!&rdquo;</em>). Nếu không khớp điều kiện, họ chỉ việc bấm <em>Không làm gì</em>.
+      </p>
+      <h3>Bài Trắng &amp; Bài Đen</h3>
+      <ul>
+        <li><strong>Dùng 1 lần (Single-Use):</strong> Thực hiện ngay khi rút rồi bỏ vào chồng bài bỏ.</li>
+        <li><strong>Trang bị (Equipment):</strong> Giữ trong kho đồ và tự động phát huy hiệu ứng (có thể cộng dồn sát thương, có thể bị người khác cướp).</li>
+        <li><strong>Bài Trắng</strong> thiên về phòng thủ, hồi máu và hỗ trợ Thợ Săn. <strong>Bài Đen</strong> thiên về tấn công, vũ khí và hỗ trợ Bóng Tối.</li>
+        <li>Khi một bộ bài hết sạch, chồng bài bỏ sẽ được xáo lại để dùng tiếp.</li>
+      </ul>
+
+      <h2>Tử vong &amp; Kết thúc ván</h2>
+      <p>
+        Khi sát thương của một người chơi đạt hoặc vượt HP tối đa, họ sẽ chết: kẻ hạ gục được chọn cướp 1 lá trang bị (nếu nạn nhân có), các trang bị còn lại bị bỏ vào chồng bài bỏ. Người chết vẫn bỏ qua lượt nhưng <strong>vẫn thắng</strong> nếu phe hoặc điều kiện thắng của họ hoàn thành (ví dụ: Thợ Săn đã chết vẫn thắng chung nếu các Thợ Săn còn lại giết hết Bóng Tối).
+      </p>
+      <p>
+        Ngay khi có người hoàn thành điều kiện thắng, trò chơi kết thúc ngay lập tức. Nhiều người chơi (kể cả khác phe) có thể thắng đồng thời.
+      </p>
+
+      <h2>Danh sách nhân vật (11 nhân vật trong bản web)</h2>
+
+      <div class="char-block">
+        <img src="/static/gfx/Ellen.png" class="portrait" height="105" width="105" alt="Ellen">
+        <strong>Tên:</strong> Ellen &bull; <strong>Phe:</strong> Thợ Săn &bull; <strong>HP tối đa:</strong> 10<br>
+        <strong>Điều kiện thắng:</strong> Tất cả phe Bóng Tối bị tiêu diệt.<br>
+        <strong>Kỹ năng đặc biệt:</strong> Một lần mỗi ván vào đầu lượt, chọn 1 người và vô hiệu hóa vĩnh viễn kỹ năng đặc biệt của họ.
+      </div>
+
+      <div class="char-block">
+        <img src="/static/gfx/Franklin.png" class="portrait" height="105" width="105" alt="Franklin">
+        <strong>Tên:</strong> Franklin &bull; <strong>Phe:</strong> Thợ Săn &bull; <strong>HP tối đa:</strong> 12<br>
+        <strong>Điều kiện thắng:</strong> Tất cả phe Bóng Tối bị tiêu diệt.<br>
+        <strong>Kỹ năng đặc biệt:</strong> Một lần mỗi ván vào đầu lượt, chọn 1 người và gây sát thương bằng kết quả xúc xắc 6 mặt.
+      </div>
+
+      <div class="char-block">
+        <img src="/static/gfx/Fu-ka.png" class="portrait" height="105" width="105" alt="Fu-ka">
+        <strong>Tên:</strong> Fu-ka &bull; <strong>Phe:</strong> Thợ Săn &bull; <strong>HP tối đa:</strong> 12<br>
+        <strong>Điều kiện thắng:</strong> Tất cả phe Bóng Tối bị tiêu diệt.<br>
+        <strong>Kỹ năng đặc biệt:</strong> Một lần mỗi ván vào đầu lượt, đặt sát thương của 1 người bất kỳ thành 7.
+      </div>
+
+      <div class="char-block">
+        <img src="/static/gfx/George.png" class="portrait" height="105" width="105" alt="George">
+        <strong>Tên:</strong> George &bull; <strong>Phe:</strong> Thợ Săn &bull; <strong>HP tối đa:</strong> 14<br>
+        <strong>Điều kiện thắng:</strong> Tất cả phe Bóng Tối bị tiêu diệt.<br>
+        <strong>Kỹ năng đặc biệt:</strong> Một lần mỗi ván vào đầu lượt, chọn 1 người và gây sát thương bằng kết quả xúc xắc 4 mặt.
+      </div>
+
+      <div class="char-block">
+        <img src="/static/gfx/Ultrasoul.png" class="portrait" height="105" width="105" alt="Ultra Soul">
+        <strong>Tên:</strong> Ultra Soul &bull; <strong>Phe:</strong> Bóng Tối &bull; <strong>HP tối đa:</strong> 11<br>
+        <strong>Điều kiện thắng:</strong> Tất cả Thợ Săn (hoặc 3 Trung Lập) bị tiêu diệt.<br>
+        <strong>Kỹ năng đặc biệt:</strong> Đầu lượt của bạn, có thể gây 3 sát thương cho 1 người đang đứng ở Cổng Âm Phủ.
+      </div>
+
+      <div class="char-block">
+        <img src="/static/gfx/Valkyrie.png" class="portrait" height="105" width="105" alt="Valkyrie">
+        <strong>Tên:</strong> Valkyrie &bull; <strong>Phe:</strong> Bóng Tối &bull; <strong>HP tối đa:</strong> 13<br>
+        <strong>Điều kiện thắng:</strong> Tất cả Thợ Săn (hoặc 3 Trung Lập) bị tiêu diệt.<br>
+        <strong>Kỹ năng đặc biệt:</strong> Khi tấn công, chỉ đổ xúc xắc 4 mặt và gây sát thương bằng đúng số điểm đó.
+      </div>
+
+      <div class="char-block">
+        <img src="/static/gfx/Vampire.png" class="portrait" height="105" width="105" alt="Vampire">
+        <strong>Tên:</strong> Vampire &bull; <strong>Phe:</strong> Bóng Tối &bull; <strong>HP tối đa:</strong> 13<br>
+        <strong>Điều kiện thắng:</strong> Tất cả Thợ Săn (hoặc 3 Trung Lập) bị tiêu diệt.<br>
+        <strong>Kỹ năng đặc biệt:</strong> Nếu tấn công trúng và gây sát thương, bạn hồi 2 sát thương cho bản thân.
+      </div>
+
+      <div class="char-block">
+        <img src="/static/gfx/Werewolf.png" class="portrait" height="105" width="105" alt="Werewolf">
+        <strong>Tên:</strong> Werewolf &bull; <strong>Phe:</strong> Bóng Tối &bull; <strong>HP tối đa:</strong> 14<br>
+        <strong>Điều kiện thắng:</strong> Tất cả Thợ Săn (hoặc 3 Trung Lập) bị tiêu diệt.<br>
+        <strong>Kỹ năng đặc biệt:</strong> Ngay sau khi bị tấn công, bạn có thể phản công lại kẻ đánh.
+      </div>
+
+      <div class="char-block">
+        <img src="/static/gfx/Allie.png" class="portrait" height="105" width="105" alt="Allie">
+        <strong>Tên:</strong> Allie &bull; <strong>Phe:</strong> Trung Lập &bull; <strong>HP tối đa:</strong> 8<br>
+        <strong>Điều kiện thắng:</strong> Bạn còn sống khi trò chơi kết thúc.<br>
+        <strong>Kỹ năng đặc biệt:</strong> Một lần mỗi ván, bạn được hồi đầy máu.
+      </div>
+
+      <div class="char-block">
+        <img src="/static/gfx/Catherine.png" class="portrait" height="105" width="105" alt="Catherine">
+        <strong>Tên:</strong> Catherine &bull; <strong>Phe:</strong> Trung Lập &bull; <strong>HP tối đa:</strong> 11<br>
+        <strong>Điều kiện thắng:</strong> Bạn chết đầu tiên hoặc là một trong 2 người sống sót cuối cùng.<br>
+        <strong>Kỹ năng đặc biệt:</strong> Đầu mỗi lượt, bạn tự động hồi 1 sát thương.
+      </div>
+
+      <div class="char-block">
+        <img src="/static/gfx/Bob.png" class="portrait" height="105" width="105" alt="Bob">
+        <strong>Tên:</strong> Bob &bull; <strong>Phe:</strong> Trung Lập &bull; <strong>HP tối đa:</strong> 10<br>
+        <strong>Điều kiện thắng:</strong> Bạn sở hữu từ 5 lá trang bị trở lên.<br>
+        <strong>Kỹ năng đặc biệt (4–6 người):</strong> Nếu đòn đánh gây từ 2 sát thương trở lên, bạn có thể cướp 1 trang bị thay vì gây sát thương.<br>
+        <strong>Kỹ năng đặc biệt (7–8 người):</strong> Nếu đòn tấn công của bạn hạ gục người chơi khác, bạn lấy toàn bộ trang bị của họ.
+      </div>
+
+      <p style="font-size: 13px; opacity: 0.85; text-align: center; margin-top: 24px;">
+        <em>Lưu ý:</em> Phiên bản web này sử dụng 11 nhân vật chọn lọc từ bản gốc và bản mở rộng (chưa bao gồm <code>Emi</code>, <code>Unknown</code>, <code>Charles</code>, <code>Daniel</code>, <code>Agnes</code>). Các lỗi nhỏ về <code>Diabolic Ritual</code>, <code>Bloodthirsty Spider + Talisman</code>, <code>Mystic Compass</code>, <code>Bob (7–8 người)</code> và <code>Ellen</code> đã được sửa sát với luật gốc.
+      </p>
+
+      <center>
+        <h5 style="color:white;padding-top:30px;">Chúc bạn chơi Shadow Hunters vui vẻ! Nhóm phát triển gốc: Amrit Rau, Gia Reyes, Vishal Patel, Max Levatich, Joanna Wu.</h5>
+      </center>
+
+    </div>
+  </div>
+</body>
+</html>
